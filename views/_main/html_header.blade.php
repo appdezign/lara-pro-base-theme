@@ -22,4 +22,4 @@
 {{ Vite::useBuildDirectory('assets/themes/' . config('theme.active')) }}
 @vite(['laracms/themes/' . config('theme.active') . '/_assets/css/app.css'])
 
-<x-consent::head />
+<x-consent::head :src="asset('vendor/consent/consent.js') . '?v=' . \Composer\InstalledVersions::getPrettyVersion('jakub-lipinski/consent-for-laravel')" />
