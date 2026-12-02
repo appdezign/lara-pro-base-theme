@@ -33,7 +33,7 @@
                 <div class="grid grid-cols-12">
                     <div class="{{ $grd->gridColumns }}">
                         <ul>
-                            @foreach($data->objects as $taxonomy => $tags)
+                            @foreach($data->objects ?? [] as $taxonomy => $tags)
                                 @foreach($tags as $node)
                                     @include('content._partials.sort_by_tag_' . $data->params->getListType() . '_render', $node)
                                 @endforeach

@@ -56,7 +56,7 @@
                                         @endforeach
                                     </a>
                                     <span class="text-sm text-gray-500">
-                                    {{ Carbon\Carbon::parse($widgetObject->publish_from)->format('F d, Y') }}
+                                    {{ Carbon\Carbon::parse($widgetObject->publish_from)->translatedFormat('F d, Y') }}
                                 </span>
                                 </div>
 

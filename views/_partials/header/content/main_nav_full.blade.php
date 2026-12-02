@@ -8,7 +8,7 @@
 
     <ul class="menu menu-horizontal">
 
-        @widget('menuWidget', ['mnu' => 'main', 'showroot' => false, 'grid' => $data->grid])
+        @widget('menuWidget', ['mnu' => 'main', 'showroot' => true, 'grid' => $data->grid])
 
     </ul>
 

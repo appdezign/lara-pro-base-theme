@@ -10,7 +10,7 @@
 
 <div class="flex items-center mb-4">
         <span class="text-sm text-gray-600 pe-4 me-4 border-e-1 border-gray-400">
-            {{ Date::parse($data->object->publish_from)->format('j F Y') }}
+            {{ Date::parse($data->object->publish_from)->translatedFormat('j F Y') }}
         </span>
     @foreach($data->object->tags->where('taxonomy_id', 2) as $tag)
         <a href="#" class="px-2 py-1 text-sm text-primary bg-secondary no-underline">{{ $tag->title }}</a>

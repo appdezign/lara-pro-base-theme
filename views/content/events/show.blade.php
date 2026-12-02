@@ -8,12 +8,15 @@
 
 @section('scripts-after')
 
-    @if(is_numeric($data->object->location->geo_latitude) && is_numeric($data->object->location->geo_longitude))
-        @if($data->object->location->geo_latitude != 0 && $data->object->location->geo_longitude != 0)
+    {{-- the map needs a location record with a geolocation; an event may have none, or a text location --}}
+    @php($eventLocation = $data->object->location instanceof \Illuminate\Database\Eloquent\Model ? $data->object->location : null)
+
+    @if($eventLocation && is_numeric($eventLocation->geo_latitude) && is_numeric($eventLocation->geo_longitude))
+        @if($eventLocation->geo_latitude != 0 && $eventLocation->geo_longitude != 0)
             <script>
 
                 function initMap() {
-                    var myLatLng = {lat: {{ $data->object->location->geo_latitude }}, lng: {{ $data->object->location->geo_longitude }}};
+                    var myLatLng = {lat: {{ $eventLocation->geo_latitude }}, lng: {{ $eventLocation->geo_longitude }}};
 
                     var map = new google.maps.Map(document.getElementById('map-canvas'), {
                         zoom: 13,
@@ -23,7 +26,7 @@
                     var marker = new google.maps.Marker({
                         position: myLatLng,
                         map: map,
-                        title: '{{ $data->object->location->title }}'
+                        title: '{{ $eventLocation->title }}'
                     });
                 }
 

@@ -54,7 +54,8 @@
                         <div class="grid grid-cols-12">
                             <div class="col-span-12 sm:col-span-9 sm:col-start-4">
                                 <h2 class="mb-24 mt-48">
-                                    {{ ucfirst(_q($resrc->entity->getModule() . '::' . $resourceSlug . '.entity.title')) }}
+                                    {{-- every type's front title is in lara-app (pages' module is admin) --}}
+                                    {{ ucfirst(_q('lara-app::' . $resourceSlug . '.entity.title')) }}
                                 </h2>
                             </div>
                         </div>
@@ -86,10 +87,11 @@
                                         </a>
                                     </h3>
 
+                                    {{-- whole characters, whitespace (also v8's \r\n) as single spaces --}}
                                     @if(!empty($result->body))
-                                        <p>{!! substr(strip_tags($result->body),0,150) !!} ...</p>
+                                        <p>{{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($result->body)))), 150) }}</p>
                                     @elseif(!empty($result->lead))
-                                        <p>{!! substr(strip_tags($result->lead),0,150) !!} ...</p>
+                                        <p>{{ Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($result->lead)))), 150) }}</p>
                                     @endif
                                     <a href="{{ $resultUrl }}" class="text-primary">
                                         lees meer
