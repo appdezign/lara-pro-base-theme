@@ -15,7 +15,7 @@
 
         <div class="flex justify-between items-center mb-2">
             <span class="text-sm text-gray-600 pe-4 me-4">
-                {{ Date::parse($obj->publish_from)->format('j F Y') }}
+                {{ Date::parse($obj->publish_from)->translatedFormat('j F Y') }}
             </span>
             @foreach($obj->tags->where('taxonomy_id', 2) as $tag)
                 <a href="#" class="px-2 py-1 text-sm text-gray-600 bg-secondary no-underline">{{ $tag->title }}</a>

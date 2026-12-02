@@ -1,4 +1,4 @@
-@if(!empty($data->object->gallery()))
+@if($data->object->hasGallery())
 
     <div class="gallery grid grid-cols-12 mt-12 gap-6" data-thumbnails="true">
 

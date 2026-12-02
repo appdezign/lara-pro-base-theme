@@ -8,7 +8,7 @@
     @endif
 </div>
 
-<p class="text-lg">{{ Date::parse($data->object->startdate)->format('j F Y') }}</p>
+<p class="text-lg">{{ Date::parse($data->object->startdate)->translatedFormat('j F Y') }}</p>
 
 {{-- FEATURED VIDEO --}}
 @if($data->object->hasVideofiles())
@@ -52,7 +52,7 @@
             <td class="bg-secondary">
                 <div class="event-date-container ms-0">
                     <div class="event-date-month">
-                        {{ Carbon\Carbon::parse( $data->object->startdate)->format('M') }}
+                        {{ Carbon\Carbon::parse( $data->object->startdate)->translatedFormat('M') }}
                     </div>
                     <div class="event-date-day">
                         {{ Carbon\Carbon::parse( $data->object->startdate)->format('d') }}
@@ -68,7 +68,7 @@
             <td class="hidden lg:table-cell bg-secondary">
                 <div class="event-date-container">
                     <div class="event-date-month">
-                        {{ Carbon\Carbon::parse( $data->object->startdate)->format('M') }}
+                        {{ Carbon\Carbon::parse( $data->object->startdate)->translatedFormat('M') }}
                     </div>
                     <div class="event-date-day">
                         {{ Carbon\Carbon::parse( $data->object->startdate)->format('d') }}
@@ -86,7 +86,7 @@
                 <td class="hidden lg:table-cell">&nbsp;</td>
                 <td class="">Datum</td>
                 <td class="">
-                    {{ Date::parse($data->object->startdate)->format('j F Y') }}
+                    {{ Date::parse($data->object->startdate)->translatedFormat('j F Y') }}
                 </td>
             </tr>
             @if($data->object->starttime != '00:00:00')
@@ -110,7 +110,7 @@
                 <td class="hidden lg:table-cell align-top">&nbsp;</td>
                 <td class="align-top">Startdatum</td>
                 <td class="align-top">
-                    {{ Date::parse($data->object->startdate)->format('j F Y') }}
+                    {{ Date::parse($data->object->startdate)->translatedFormat('j F Y') }}
                     @if($data->object->starttime != '00:00:00')
                         &nbsp;-&nbsp;
                         {{ Carbon\Carbon::parse( $data->object->starttime)->format('H:i') }}
@@ -122,7 +122,7 @@
                 <td class="hidden lg:table-cell align-top">&nbsp;</td>
                 <td class="align-top">Einddatum</td>
                 <td class="align-top">
-                    {{ Date::parse($data->object->enddate)->format('j F Y') }}
+                    {{ Date::parse($data->object->enddate)->translatedFormat('j F Y') }}
                     @if($data->object->endtime != '00:00:00')
                         &nbsp;-&nbsp;
                         {{ Carbon\Carbon::parse( $data->object->endtime)->format('H:i') }}
@@ -133,15 +133,26 @@
 
         @endif
 
-        @if($data->object->location)
+        {{-- a location record, or a text location (an event type with a location field) --}}
+        @php($eventLocation = $data->object->location instanceof \Illuminate\Database\Eloquent\Model ? $data->object->location : null)
+
+        @if($eventLocation)
             <tr>
                 <td class="hidden lg:table-cell ">&nbsp;</td>
                 <td class="align-top">Locatie:</td>
                 <td class="align-top">
-                    <p><strong>{{ $data->object->location->title }}</strong></p>
-                    <p>{{ $data->object->location->geo_address }}<br>
-                        {{ $data->object->location->geo_pcode }} {{ $data->object->location->geo_city }}<br>
-                        {{ $data->object->location->geo_country }}</p>
+                    <p><strong>{{ $eventLocation->title }}</strong></p>
+                    <p>{{ $eventLocation->geo_address }}<br>
+                        {{ $eventLocation->geo_pcode }} {{ $eventLocation->geo_city }}<br>
+                        {{ $eventLocation->geo_country }}</p>
+                </td>
+            </tr>
+        @elseif(is_string($data->object->location) && $data->object->location !== '')
+            <tr>
+                <td class="hidden lg:table-cell ">&nbsp;</td>
+                <td class="align-top">Locatie:</td>
+                <td class="align-top">
+                    <p>{{ $data->object->location }}</p>
                 </td>
             </tr>
         @endif
@@ -167,8 +178,8 @@
 
 
 
-@if(is_numeric($data->object->location->geo_latitude) && is_numeric($data->object->location->geo_longitude))
-    @if($data->object->location->geo_latitude != 0 && $data->object->location->geo_longitude != 0)
+@if($eventLocation && is_numeric($eventLocation->geo_latitude) && is_numeric($eventLocation->geo_longitude))
+    @if($eventLocation->geo_latitude != 0 && $eventLocation->geo_longitude != 0)
 
         <h3>Kaart</h3>
         <div class="maps-container">
