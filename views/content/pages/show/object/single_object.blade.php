@@ -25,7 +25,7 @@
     @if($data->object->hasVideofiles())
         <div class="aspect-16/9 my-12">
             <video controls>
-                <source src="{{ $entity->getVideoUrl($data->object->videofile->filename) }}" type="video/mp4">
+                <source src="{{ $entity->getVideoUrl($data->object->getVideoFile()->filename) }}" type="video/mp4">
             </video>
         </div>
     @endif

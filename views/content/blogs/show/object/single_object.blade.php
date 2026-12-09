@@ -22,7 +22,7 @@
     @foreach($data->object->getVideofiles() as $videofile)
         <div class="aspect-video my-12">
             <video controls>
-                <source src="{{ $entity->getVideoUrl($videofile->vidfile_filename) }}" type="video/mp4">
+                <source src="{{ $entity->getVideoUrl($videofile->filename) }}" type="video/mp4">
             </video>
         </div>
     @endforeach
