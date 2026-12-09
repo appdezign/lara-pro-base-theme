@@ -49,6 +49,7 @@
 @plugin "@tailwindcss/typography";
 
 @plugin "daisyui" {
+	themes: light --default;
 	exclude:  tab;
 }
 @plugin "daisyui/theme" {
@@ -88,6 +89,15 @@
 
 	--color-base-100: rgb(15 23 42);
 }
+
+/* The site has no dark mode: the device's dark mode must change nothing.
+   "only light" also stops the browser's own auto dark (Chrome, Samsung Internet on Android),
+   and the Tailwind dark: variant is bound to a class the site never sets. */
+:root {
+	color-scheme: only light;
+}
+
+@custom-variant dark (&:where(.lara-dark-mode, .lara-dark-mode *));
 
 @theme {
 	--font-sans: Inter, sans-serif;
