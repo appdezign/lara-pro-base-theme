@@ -1,4 +1,11 @@
-@import 'tailwindcss';
+/* source(none): only the sources below. Automatic detection would scan the whole project
+   (other themes, docs, build output in public/), so the build would differ per site and per rebuild. */
+@import 'tailwindcss' source(none);
+
+/* the site's own front views outside the themes (rich-editor custom blocks of laracms/app); the second
+   path is for laracms10, where this theme is a symlink and Tailwind resolves from its real location */
+@source '../../../../app/Resources/views/**/*.blade.php';
+@source '../../../../laracms/app/Resources/views/**/*.blade.php';
 
 /* this theme */
 @source '../../views/**/*.php';
