@@ -26,3 +26,75 @@
 .responsive-gap-12 {
 	@apply gap-x-0 gap-y-8 md:gap-8 xl:gap-12;
 }
+
+/*
+ * Rich editor grid (Filament's grid-layout block).
+ * The editor writes the column count (--cols), each column's span (--col-span,
+ * asymmetric presets) and the breakpoint from which the columns apply. Variants
+ * follow the theme's own breakpoints; below them the columns stack.
+ */
+.grid-layout {
+	@apply grid grid-cols-1 gap-12;
+}
+
+/* narrower gaps between many columns (counts the columns, not the spans) */
+.grid-layout:has(> .grid-layout-col:nth-child(4)) {
+	@apply gap-x-8;
+}
+
+.grid-layout:has(> .grid-layout-col:nth-child(6)) {
+	@apply gap-x-4;
+}
+
+.grid-layout > .grid-layout-col {
+	min-width: 0;
+	margin-top: 0;
+}
+
+.grid-layout[data-from-breakpoint=default] {
+	@apply grid-cols-(--cols);
+}
+
+.grid-layout[data-from-breakpoint=default] > .grid-layout-col {
+	@apply col-(--col-span);
+}
+
+.grid-layout[data-from-breakpoint=sm] {
+	@apply sm:grid-cols-(--cols);
+}
+
+.grid-layout[data-from-breakpoint=sm] > .grid-layout-col {
+	@apply sm:col-(--col-span);
+}
+
+.grid-layout[data-from-breakpoint=md] {
+	@apply md:grid-cols-(--cols);
+}
+
+.grid-layout[data-from-breakpoint=md] > .grid-layout-col {
+	@apply md:col-(--col-span);
+}
+
+.grid-layout[data-from-breakpoint=lg] {
+	@apply lg:grid-cols-(--cols);
+}
+
+.grid-layout[data-from-breakpoint=lg] > .grid-layout-col {
+	@apply lg:col-(--col-span);
+}
+
+.grid-layout[data-from-breakpoint=xl] {
+	@apply xl:grid-cols-(--cols);
+}
+
+.grid-layout[data-from-breakpoint=xl] > .grid-layout-col {
+	@apply xl:col-(--col-span);
+}
+
+.grid-layout[data-from-breakpoint="2xl"] {
+	@apply 2xl:grid-cols-(--cols);
+}
+
+.grid-layout[data-from-breakpoint="2xl"] > .grid-layout-col {
+	@apply 2xl:col-(--col-span);
+}
